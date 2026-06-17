@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amman Parvez | Finance Portfolio</title>
+
+<style>
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+:root{
+    --bg:#050505;
+    --card:#101010;
+    --accent:#00ff88;
+    --text:#ffffff;
+    --muted:#9ca3af;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* Bloomberg-style background grid */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+    linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+    background-size:40px 40px;
+    z-index:-2;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:rgba(0,0,0,0.8);
+    backdrop-filter:blur(10px);
+}
+
+.nav-container{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+}
+
+.logo{
+    font-size:1.2rem;
+    font-weight:700;
+    color:var(--accent);
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--accent);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.hero h1{
+    font-size:5rem;
+    margin-bottom:15px;
+}
+
+.hero span{
+    color:var(--accent);
+}
+
+.hero h3{
+    color:var(--accent);
+    font-weight:400;
+    margin-bottom:20px;
+}
+
+.hero p{
+    color:var(--muted);
+    font-size:1.1rem;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:35px;
+    padding:14px 30px;
+    border:2px solid var(--accent);
+    color:var(--accent);
+    text-decoration:none;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:var(--accent);
+    color:black;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+.stat{
+    background:var(--card);
+    padding:35px;
+    border-radius:15px;
+    text-align:center;
+    border:1px solid rgba(0,255,136,.15);
+}
+
+.stat h2{
+    color:var(--accent);
+    font-size:3rem;
+}
+
+.stat p{
+    color:var(--muted);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+    padding:100px 20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+.section-title{
+    text-align:center;
+    font-size:2.5rem;
+    margin-bottom:50px;
+    color:var(--accent);
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about{
+    background:var(--card);
+    border-radius:20px;
+    padding:40px;
+}
+
+.about p{
+    color:var(--muted);
+    line-height:1.9;
+}
+
+/* =========================
+   TIMELINE
+========================= */
+
+.timeline{
+    position:relative;
+    max-width:900px;
+    margin:auto;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    width:3px;
+    background:var(--accent);
+    top:0;
+    bottom:0;
+}
+
+.timeline-item{
+    width:50%;
+    padding:25px;
+    position:relative;
+}
+
+.timeline-item:nth-child(odd){
+    left:0;
+    text-align:right;
+}
+
+.timeline-item:nth-child(even){
+    left:50%;
+}
+
+.timeline-content{
+    background:var(--card);
+    padding:25px;
+    border-radius:15px;
+}
+
+.timeline-content h3{
+    color:var(--accent);
+}
+
+.timeline-content p{
+    color:var(--muted);
+    margin-top:10px;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.project-card{
+    background:var(--card);
+    border-radius:20px;
+    padding:30px;
+    border:1px solid rgba(0,255,136,.15);
+    transition:.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-8px);
+}
+
+.project-number{
+    font-size:3rem;
+    color:var(--accent);
+    opacity:.4;
+}
+
+/* =========================
+   SKILLS
+========================= */
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.skill{
+    border:1px solid var(--accent);
+    padding:12px 22px;
+    border-radius:50px;
+}
+
+/* =========================
+   ACHIEVEMENTS
+========================= */
+
+.achievements{
+    display:grid;
+    gap:20px;
+}
+
+.achievement{
+    background:var(--card);
+    padding:25px;
+    border-radius:15px;
+}
+
+/* =========================
+   CONTACT
+========================= */
+
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    margin:15px 0;
+    color:var(--muted);
+}
+
+.contact a{
+    color:var(--accent);
+    text-decoration:none;
+}
+
+/* =========================
+   FLOATING BUTTON
+========================= */
+
+.resume-btn{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    background:var(--accent);
+    color:black;
+    text-decoration:none;
+    padding:15px 25px;
+    border-radius:50px;
+    font-weight:700;
+    box-shadow:0 0 25px rgba(0,255,136,.4);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:var(--muted);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:3rem;
+}
+
+.nav-links{
+    display:none;
+}
+
+.timeline::before{
+    left:20px;
+}
+
+.timeline-item{
+    width:100%;
+    left:0 !important;
+    text-align:left !important;
+    padding-left:50px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-container">
+<div class="logo">AMMAN PARVEZ</div>
+
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>AMMAN <span>PARVEZ</span></h1>
+
+<h3 id="typing">Finance Student</h3>
+
+<p>
+Building investment theses, analyzing businesses,
+conducting valuation research, and identifying value
+creation opportunities through data-driven financial analysis.
+</p>
+
+<a href="#contact" class="btn">Let's Connect</a>
+
+</div>
+
+</section>
+
+<div class="stats">
+
+<div class="stat">
+<h2>3+</h2>
+<p>Finance Internships</p>
+</div>
+
+<div class="stat">
+<h2>50+</h2>
+<p>Investors Profiled</p>
+</div>
+
+<div class="stat">
+<h2>10+</h2>
+<p>Media Mentions</p>
+</div>
+
+</div>
+
+<section id="about">
+
+<div class="container">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="about">
+
+<p>
+I am a BBA Finance student at NMIMS Mumbai with interests in
+Private Equity, Equity Research, Valuation, Investment Analysis,
+and Strategic Finance. Through internships at Samara Capital,
+Carpediem Advisors, and BlinkX by JM Financial, I have worked
+on financial analysis, market research, investor profiling,
+and industry evaluations across multiple sectors.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="experience">
+
+<div class="container">
+
+<h2 class="section-title">Career Timeline</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h3>2026 | Samara Capital</h3>
+<p>Strategic and financial analysis of senior care businesses and private equity opportunities.</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h3>2025 | Carpediem Advisors</h3>
+<p>Market research, investment thesis support, and investor identification.</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h3>2024 | BlinkX by JM Financial</h3>
+<p>Industry research, equity analysis, and mutual fund sector studies.</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+<h3>2023-Present | The Financial Sphere</h3>
+<p>Founder focused on investment strategies and wealth management solutions.</p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<div class="container">
+
+<h2 class="section-title">Featured Research</h2>
+
+<div class="projects">
+
+<div class="project-card">
+<div class="project-number">01</div>
+<h3>Coal India Valuation</h3>
+<p>
+Comprehensive valuation and investment recommendation based on financial and industry analysis.
+</p>
+</div>
+
+<div class="project-card">
+<div class="project-number">02</div>
+<h3>Iceland Financial Crisis</h3>
+<p>
+Analysis of the banking collapse, macroeconomic consequences, and lessons for modern finance.
+</p>
+</div>
+
+<div class="project-card">
+<div class="project-number">03</div>
+<h3>Indian Cement Industry</h3>
+<p>
+Sector analysis, competitive landscape evaluation, and stock recommendations.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<div class="container">
+
+<h2 class="section-title">Skills</h2>
+
+<div class="skills">
+
+<div class="skill">Equity Research</div>
+<div class="skill">Valuation</div>
+<div class="skill">Fundamental Analysis</div>
+<div class="skill">Investment Analysis</div>
+<div class="skill">Strategic Planning</div>
+<div class="skill">Financial Modeling</div>
+<div class="skill">MS Excel</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">Achievements</h2>
+
+<div class="achievements">
+
+<div class="achievement">
+10+ newspaper mentions for cricket achievements.
+</div>
+
+<div class="achievement">
+Captain of School and Junior College cricket teams.
+</div>
+
+<div class="achievement">
+Participant in EUMIND Foreign Student Exchange Program.
+</div>
+
+<div class="achievement">
+Published articles on The AI Bubble and The Inverted Yield Curve.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="container">
+
+<h2 class="section-title">Contact</h2>
+
+<div class="contact">
+
+<p>Email: ammanparvez1@gmail.com</p>
+
+<p>Phone: +91 8779780790</p>
+
+<p>
+LinkedIn:
+<a href="https://linkedin.com/in/ammanpg" target="_blank">
+linkedin.com/in/ammanpg
+</a>
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<a href="#" class="resume-btn">Download CV</a>
+
+<footer>
+© 2026 Amman Parvez | Finance Portfolio
+</footer>
+
+<script>
+
+/* Typing effect */
+
+const roles = [
+"Finance Student",
+"Equity Research Enthusiast",
+"Valuation Analyst",
+"Private Equity Aspirant",
+"Investment Researcher"
+];
+
+let current = 0;
+
+setInterval(() => {
+document.getElementById("typing").textContent = roles[current];
+current = (current + 1) % roles.length;
+}, 2500);
+
+</script>
+
+</body>
+</html>
